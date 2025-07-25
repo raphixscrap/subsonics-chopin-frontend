@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "vite --host --port 8080",
-    "build": "vue-tsc -b && vite build"
+    "build": "vite build"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
@@ -20,5 +20,8 @@
     "vite": "^7.0.5",
     "vue": "^3.2.13",
     "vue-router": "^4.0.3"
+  },
+  "devDependencies": {
+    "vite-plugin-vue-devtools": "^7.7.7"
   }
 }

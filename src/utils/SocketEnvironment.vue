@@ -75,13 +75,16 @@ import { useGlobalStore } from '@/stores/globalStore';
             interuptionMessage.value = null;
             return;
         }
-        setInterval(() => {
+        const intervalId = setInterval(() => {
             console.log("Tentative de reconnexion au serveur...");
             if(!socket.connected || !needReload.value) {
                 socket.auth.token = loginStore.token;
+                socket.disconnect()
+               // Avoid multiple connections attempts at the same time
                 socket.connect();
             } else {
-                clearInterval(this);
+                console.log("Already connected, no need to reconnect.");
+                clearInterval(intervalId);
             }
         }, 3000); // Essai de reconnexion après 5 secondes
     }

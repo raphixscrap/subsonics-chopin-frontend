@@ -2,14 +2,14 @@
     <Box no-shadow level="second" padding="closed">
         <div class="container-list">
             <div class="container-avatar">
-                <ServerAvatar :server-id="server.id" :server-icon="server.icon"/>
+                <ServerAvatar :server-id="server.id" :src="server.icon"/>
                 <div class="info">
                     <p class="name">{{ server.name }}</p>
                     <p class="data"><Icon style="font-size: 10px;" :color="server.connected ? '#0BFF89' : '#FF0A0A'" icon="fa-solid fa-circle"/> {{ server.connected ? 'En ligne' : 'Hors ligne' }} - {{ server.serverMember }} membres</p>
                 </div>
             </div>
-            <Button @click="access()">Accéder</Button>
-        
+            <ServerOnlinePicture class="sop" :key="server.id" v-if="server.members.length > 0" :members="server.members"/>
+            <Button class="btn" @click="access()">Accéder</Button>
         </div>
     </Box>
 </template>
@@ -20,6 +20,7 @@ import Button from '../UI/Button.vue';
 import IconAction from '../UI/IconAction.vue';
 import { useGlobalStore } from '@/stores/globalStore';
 import { useRouter } from 'vue-router';
+import ServerOnlinePicture from '@/components/Widget/ServerOnlinePicture.vue';
 const router = useRouter();
 
 const globalStore = useGlobalStore();
@@ -56,6 +57,23 @@ function access() {
     align-items: center;
     gap: 10px;
 }   
+
+@media screen and (max-width: 768px) {
+    .container-list {
+        flex-direction: column;
+        gap: 20px;;
+
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .sop {
+        display: none;
+    }
+    
+}
 
 .container-list {
     display: flex;
