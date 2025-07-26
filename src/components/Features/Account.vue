@@ -39,7 +39,6 @@ function goToSettings() {
     justify-content: space-between;
     flex-direction: row;
     gap: 30px;
-    width: 100%;
 }
 .user-action {
     display: flex;

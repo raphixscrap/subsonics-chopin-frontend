@@ -1,7 +1,7 @@
 <template>
    <div class="splash-container">
       <div class="splash-title">
-         <img src="/logo-white.svg" alt="Logo"/>
+         <LogoWhite class="img"/>
          <h1>Subsonics</h1>
       </div>
       <slot></slot> 
@@ -9,6 +9,8 @@
 
 </template>
 <script setup>
+import LogoWhite from '@/assets/LogoWhite.vue';
+
 
 </script>
 <style scoped>
@@ -31,7 +33,7 @@
 
    }
 
-   img {
+   .img {
       width: 100px;
       height: 100px;
  

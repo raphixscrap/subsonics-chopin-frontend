@@ -11,6 +11,7 @@ import { useRouter } from 'vue-router';
 import { IOListener, IORequest } from '@/utils/IORequest';
 import { useUserStore } from '@/stores/userStore';
 import { useGlobalStore } from '@/stores/globalStore';
+import events from '@/utils/Events.js';
 
     const router = useRouter();
     const interuptionMessage = ref(null);
@@ -29,15 +30,14 @@ import { useGlobalStore } from '@/stores/globalStore';
     }
 
     IOListener("/USER/READY", () => {
-        IORequest("/USER/INFO", (data) => {
+       IORequest("/USER/INFO", (data) => {
             interuptionMessage.value = null;
             userStore.setUserInfo(data);
+            events.emit("UPDATE")
             console.log("User info received:", data);
             globalStore.setLoading(false);
         });
-        
     });
-
 
     IOListener("AUTH_ERROR", (error) => {
         console.error("Authentication error:", error);

@@ -1,6 +1,7 @@
 <template>
     <SocketEnvironment>
         <div class="container">
+             <HeaderGuild/>
                 <Box>
                     <Button @click="router.push('/servers')">Choisir un serveur</Button>
                     <Button @click="router.push('/terms')">Terms</Button>
@@ -8,7 +9,7 @@
                     <Button @click="globalStore.toogleTheme()">Changer le thème</Button>
                     <p>{{ guildId }}</p>
                 </Box>
-                <UserAction/>
+                <Account/>
         </div>
     </SocketEnvironment>
 </template>
@@ -16,13 +17,15 @@
 import Box from '@/components/UI/Box.vue';
 import Button from '@/components/UI/Button.vue';
 import SocketEnvironment from '@/utils/SocketEnvironment.vue';
-import UserAction from '@/components/Features/UserAction.vue';
 import { watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { useGlobalStore } from '@/stores/globalStore';
 import { useUserStore } from '@/stores/userStore';
 import { IOListener, IORequest } from '@/utils/IORequest';
 import { onMounted, ref } from 'vue';
+import Account from '@/components/Features/Account.vue';
+import events from '@/utils/Events.js';
+import HeaderGuild from '@/components/Features/HeaderGuild.vue';
 
 const props = defineProps({
     guildId: {
@@ -54,11 +57,9 @@ onMounted(() => {
     } 
 });
 
-watch(() => userStore.userInfo, (newValue, oldValue) => {
-    if(userStore.userInfo) {
-        checkGuildAvailability();
-    }
-}, { immediate: true });    
+events.on("UPDATE", () => {
+    checkGuildAvailability();
+});
 
 function loadInteface() {
     if(alreadyLoaded.value) return;
@@ -99,18 +100,10 @@ function checkGuildAvailability() {
 
 </script>
 <style scoped>  
-.container {
-    padding: 20px;
-    max-width: 800px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    width: 100%;
-}
 
 .container {
     padding: 20px;;
-    max-width: 800px;
+    max-width: 400px;
     display: flex;
     flex-direction: column;
     gap: 20px;

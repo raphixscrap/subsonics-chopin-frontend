@@ -1,5 +1,4 @@
 <script setup>
-import UserAction from '@/components/Features/UserAction.vue';
 import Splash from '@/components/Layout/Splash.vue';
 import Box from '@/components/UI/Box.vue';
 import SocketEnvironment from "../utils/SocketEnvironment.vue"
@@ -11,6 +10,7 @@ import ReturnHomeButton from '@/components/Widget/ReturnHomeButton.vue';
 import { ref } from 'vue';
 import ServerListItem from '@/components/Widget/ServerListItem.vue';
 import Info from '@/components/UI/Info.vue';
+import Account from '@/components/Features/Account.vue';
 
 const globalStore = useGlobalStore();
 const userStore = useUserStore();
@@ -34,7 +34,7 @@ fetch('/information.json')
 
 function inviteSubsonics() {
     
-    window.open(botInviteUrl.value, '_blank');
+    window.open(botInviteUrl.value, '_blank', `popup,width=600,height=600,left=${(window.innerWidth - 600) / 2},top=${(window.innerHeight - 600) / 2}`);
 }
 
 // Vérifier RaphX pourquoi ca plante !
@@ -58,7 +58,7 @@ function inviteSubsonics() {
                     <Button :disabled="!hasLink" @click="inviteSubsonics()"><Icon icon="fa-solid fa-user-plus"/>Inviter Subsonics</Button>
                 </div>
             </Box>
-            <UserAction/>
+            <Account class="full"/>
             </div>
         </Splash>
     </SocketEnvironment>

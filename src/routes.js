@@ -10,6 +10,7 @@ import { socket } from "@/socket"
 import { useLoginStore } from './stores/loginStore'
 import { useGlobalStore } from './stores/globalStore'
 import Interface from './views/Interface.vue'
+import events from './utils/Events'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -33,6 +34,8 @@ router.beforeEach((to, from, next) => {
   const loginStore = useLoginStore()
   const globalStore = useGlobalStore()
   console.log(from.matched)
+  events.clear()
+  console.log("Clearing events")
   if(from.matched.length == 0) {
     globalStore.setLastRoute(null)
   } else {
