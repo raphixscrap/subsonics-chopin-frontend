@@ -37,6 +37,7 @@ const props = defineProps({
     }
 });
 
+
 const guildId = props.guildId;
 if (!guildId) {
     globalStore.setLastGuild(null);
