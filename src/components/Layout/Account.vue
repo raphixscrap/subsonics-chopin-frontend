@@ -2,11 +2,13 @@
     <Box box-class="box" padding="closed">
             <User :user="userStore.userInfo" />
             <div class="user-action">
-                <IconAction icon="fa-solid fa-gear" @click="goToSettings()"/>
-                <IconAction color="red" icon="fa-solid fa-right-from-bracket" @click="signOut(router)"/>
+                <IconAction title="Paramètres" icon="fa-solid fa-gear" @click="userSettings.open()"/>
+                <IconAction title="Déconnexion" color="red" icon="fa-solid fa-right-from-bracket" @click="signOut(router)"/>
             </div>
-   
+        <UserSettings ref="userSettings"/>
     </Box>
+
+    
 </template>
 <script setup>
 import Box from '../UI/Box.vue';
@@ -21,15 +23,14 @@ if(!socket.connected) {
 }
 
 import { useUserStore } from '@/stores/userStore';
+import Modal from '../UI/Modal.vue';
+import UserSettings from '../Widget/User/UserSettings.vue';
+import { ref, onMounted } from 'vue';
 const userStore = useUserStore();
-
-
 const router = useRouter();
 
-function goToSettings() {
-    console.log(router)
-    router.push("/settings");
-}
+const userSettings = ref(null);
+
 
 </script>
 <style scoped>

@@ -1,9 +1,12 @@
 <template>
     <div class="user-card">
-        <Avatar :avatar-url="user?.identity?.avatar" :user-id="user?.identity?.id" />
+        <Avatar :avatar-url="user?.identity?.avatar" :user-id="user?.identity?.id" 
+                :isMod="user?.identity?.isMod"
+        :isOwner="user?.identity?.isOwner"
+        :isAdmin="user?.identity?.isAdmin"/>
          <div class="user-info">
-            <p class="global">{{ user.identity?.global_name || 'Nom d\'affichage inconnu' }}</p>
-            <p class="username">{{ user.identity?.username || 'Identifiant inconnu' }}</p>
+            <p class="global">{{ user?.identity?.global_name || 'Nom d\'affichage inconnu' }}</p>
+            <p class="username">{{ user?.identity?.username || 'Identifiant inconnu' }}</p>
         </div>
     </div>
 </template>

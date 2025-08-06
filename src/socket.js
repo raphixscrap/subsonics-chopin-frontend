@@ -19,4 +19,5 @@ export const socket = io(URL, {
         token: localStorage.getItem("token") || null,
         sessionId: localStorage.getItem("session") || null
     },
+    
 });

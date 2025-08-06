@@ -1,14 +1,16 @@
 <template>
     <SocketEnvironment>
         <div class="container">
-             <HeaderGuild/>
+             <GuildHeader/>
                 <Box>
                     <Button @click="router.push('/servers')">Choisir un serveur</Button>
                     <Button @click="router.push('/terms')">Terms</Button>
                     <Button @click="router.push('/privacy')">Privacy</Button>
+                    <Button @click="IORequest('/MOD/USERS/BAN', null, '582966873201704960')">Bannir Raphixscrap_</Button>
                     <Button @click="globalStore.toogleTheme()">Changer le thème</Button>
                     <p>{{ guildId }}</p>
                 </Box>
+                <Search/>
                 <Account/>
         </div>
     </SocketEnvironment>
@@ -23,9 +25,10 @@ import { useGlobalStore } from '@/stores/globalStore';
 import { useUserStore } from '@/stores/userStore';
 import { IOListener, IORequest } from '@/utils/IORequest';
 import { onMounted, ref } from 'vue';
-import Account from '@/components/Features/Account.vue';
+import Account from '@/components/Layout/Account.vue';
 import events from '@/utils/Events.js';
-import HeaderGuild from '@/components/Features/HeaderGuild.vue';
+import GuildHeader from '@/components/Layout/GuildHeader.vue';
+import Search from '@/components/Layout/Search.vue';
 
 const props = defineProps({
     guildId: {
@@ -43,7 +46,6 @@ if (!guildId) {
 const globalStore = useGlobalStore();
 const userStore = useUserStore();
 const router = useRouter();
-const alreadyLoaded = ref(false);
 
 watch(() => globalStore.isLoading, (value, oldValue) => {
     if(!value && oldValue != value) {
@@ -52,7 +54,7 @@ watch(() => globalStore.isLoading, (value, oldValue) => {
 })
 
 onMounted(() => {
-    if(globalStore.lastGuild && !globalStore.isLoading) {
+    if(!globalStore.isLoading) {
         loadInteface();
     } 
 });
@@ -62,16 +64,9 @@ events.on("UPDATE", () => {
 });
 
 function loadInteface() {
-    if(alreadyLoaded.value) return;
     console.log("Loading interface")
     console.log("Guild ID:", guildId);
     checkGuildAvailability();
-
-    IORequest("/USERS/LIST", (data) => {
-        console.log("User list received:", data);
-    })
-
-    alreadyLoaded.value = true;
 }
 
 function checkGuildAvailability() {
@@ -85,6 +80,7 @@ function checkGuildAvailability() {
         IORequest("/GUILD/JOIN", (response) => {
             if(response === true) {
                 console.log("Successfully joined guild:", guildId);
+                events.emit("GUILD_JOINED");
             } else {
                 console.error("Failed to join guild:", response);
                 globalStore.setLastGuild(null);
@@ -102,11 +98,10 @@ function checkGuildAvailability() {
 <style scoped>  
 
 .container {
-    padding: 20px;;
+    padding: 15px;;;
     max-width: 400px;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    width: 100%;
 }
 </style>

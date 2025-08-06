@@ -14,6 +14,7 @@ export default {
     },
     emit(eventName, data) {
         if(Events.has(eventName)) {
+            console.log(`Event emitted: ${eventName}`, data)
             Events.get(eventName).forEach(fn => fn(data))
         }
     },

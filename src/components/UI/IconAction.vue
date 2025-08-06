@@ -1,5 +1,5 @@
 <template>
-    <Icon :color="color" :class="!fixed ? 'icon' : 'fixed'" :icon="icon" />
+    <Icon :style="{'font-size': size ? size : ''}" :color="color" :class="!fixed ? 'icon' : 'fixed'" :icon="icon" />
 </template>
 <script setup>
 const props = defineProps({
@@ -14,6 +14,10 @@ const props = defineProps({
     fixed: {
         type: Boolean,
         default: false
+    },
+    size: {
+        type: String,
+        default: null
     }
 });
 

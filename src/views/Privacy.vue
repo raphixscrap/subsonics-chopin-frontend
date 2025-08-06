@@ -1,6 +1,6 @@
 <script setup>
 import ReturnHomeButton from '@/components/Widget/ReturnHomeButton.vue';
-import DefaultSplash from '@/components/Layout/DefaultSplash.vue';
+import DefaultSplash from '@/components/UI/DefaultSplash.vue';
 import Box from '@/components/UI/Box.vue';
 import Button from '@/components/UI/Button.vue';
 </script>
@@ -8,7 +8,7 @@ import Button from '@/components/UI/Button.vue';
 <template>
     <DefaultSplash>
         <ReturnHomeButton/>
-        <h1>Privacy</h1>
+        <h1>Confidentialité</h1>
         <Box no-shadow  level="second" padding="closed">
             <div class="terms-content">
                 <p><strong>Date d'entrée en vigueur :</strong> 22 juillet 2025</p>
@@ -116,4 +116,9 @@ import Button from '@/components/UI/Button.vue';
         color: var(--text-secondary);
          text-align: justify;
     }
+    h1 {
+        font-size: 1.6em;
+        margin-bottom: 10px;
+        color: var(--text);
+    }   
 </style>

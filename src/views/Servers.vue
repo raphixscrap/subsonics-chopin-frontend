@@ -1,5 +1,5 @@
 <script setup>
-import Splash from '@/components/Layout/Splash.vue';
+import Splash from '@/components/UI/Splash.vue';
 import Box from '@/components/UI/Box.vue';
 import SocketEnvironment from "../utils/SocketEnvironment.vue"
 import { useRouter } from 'vue-router';
@@ -8,9 +8,9 @@ import { useUserStore } from '@/stores/userStore';
 import Button from '@/components/UI/Button.vue';
 import ReturnHomeButton from '@/components/Widget/ReturnHomeButton.vue';
 import { ref } from 'vue';
-import ServerListItem from '@/components/Widget/ServerListItem.vue';
+import ServerListItem from '@/components/Widget/Server/ServerListItem.vue';
 import Info from '@/components/UI/Info.vue';
-import Account from '@/components/Features/Account.vue';
+import Account from '@/components/Layout/Account.vue';
 
 const globalStore = useGlobalStore();
 const userStore = useUserStore();

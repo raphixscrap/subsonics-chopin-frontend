@@ -10,11 +10,15 @@ const props = defineProps({
     disabled: {
         type: Boolean,
         default: false
+    },
+    colorLower: {
+        type: Boolean,
+        default: false
     }
 });
 
 const disableClass = computed(() => {
-    return props.disabled ? 'disabled' : '';
+    return props.disabled ? props.colorLower ? 'disabled color-lower' : 'disabled' : '';
 });
 
 </script>
@@ -24,13 +28,14 @@ button {
     color: rgb(255, 255, 255);
     border: none;
     border-radius: 5px;
-    padding: 10px;
+    padding: 7px;
     display: flex;
-    gap: 10px;
+    gap: 5px;
     justify-content: center;
     align-items: center;
     text-decoration: none;
     transition: all 0.3s ease;
+
 }
 
 button:hover {
@@ -57,5 +62,17 @@ button:active {
 .disabled:active {
     background-color: var(--tertiary) !important;
     transform: none !important  ;
+}
+
+.color-lower {
+    background-color: var(--secondary) !important;
+}
+
+.color-lower:hover {
+    background-color: var(--secondary) !important;
+}
+
+.color-lower:active {
+    background-color: var(--secondary) !important;
 }
 </style>

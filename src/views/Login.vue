@@ -7,26 +7,27 @@
             <Error v-if="callbackError">{{ callbackError }}</Error>
             <Error v-if="error">{{ error }}</Error>
             <Error v-if="errorServer">{{ errorServer }}</Error>
-            <Info v-if="message">{{ message }}</Info>
+            <Success v-if="message">{{ message }}</Success>
         </div>
         <div class="footer">
             <p class="secondtext"><router-link to="/terms">Conditions d'utilisation</router-link> </p>
-            <p class="secondtext"><router-link to="/privacy">Privacy</router-link></p>
+            <p class="secondtext"><router-link to="/privacy">Confidentialité</router-link></p>
         </div>
         <p class="second">Session : {{ sessionId }}</p>
     </DefaultSplash>
 </template>
 
 <script setup>
-import DefaultSplash from '@/components/Layout/DefaultSplash.vue';
+import DefaultSplash from '@/components/UI/DefaultSplash.vue';
 import Button from '@/components/UI/Button.vue';
 import Error from '@/components/UI/Error.vue';
 import Info from '@/components/UI/Info.vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useLoginStore } from '@/stores/loginStore';
-import { computed, ref, watch, onMounted } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { socket } from '@/socket.js';
 import { useGlobalStore } from '@/stores/globalStore';
+import Success from '@/components/UI/Success.vue';
 
 
 const loginStore = useLoginStore();

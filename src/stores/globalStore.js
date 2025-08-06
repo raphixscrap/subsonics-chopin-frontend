@@ -5,7 +5,11 @@ export const useGlobalStore = defineStore('global', () => {
     const isLoading = ref(true);
     const lastRoute = ref(null);
     const lastGuild = ref(localStorage.getItem("lastGuild") || null);
-    const theme = ref(localStorage.getItem("theme") || "dark");  
+    const theme = ref(localStorage.getItem("theme") || "system");  
+    if(theme.value === "system") {
+        const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        theme.value = systemTheme;
+    }
     document.documentElement.setAttribute("data-theme", theme.value);  
 
     function setLoading(loading) {
@@ -24,6 +28,17 @@ export const useGlobalStore = defineStore('global', () => {
         localStorage.setItem("lastGuild", guild || null);
     }
 
+    function setTheme(newTheme) {
+        console.log("Setting theme to", newTheme);
+        localStorage.setItem("theme", newTheme);
+        theme.value = newTheme;
+        if(theme.value === "system") {
+            const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            theme.value = systemTheme;
+        }
+        document.documentElement.setAttribute("data-theme", theme.value);
+    }   
+
     function toogleTheme() {
         theme.value = theme.value === "dark" ? "light" : "dark";
         localStorage.setItem("theme", theme.value);
@@ -39,6 +54,7 @@ export const useGlobalStore = defineStore('global', () => {
         theme,
         toogleTheme,
         lastGuild,
-        setLastGuild
+        setLastGuild,
+        setTheme
     };
 })

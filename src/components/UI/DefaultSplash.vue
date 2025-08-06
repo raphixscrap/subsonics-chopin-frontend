@@ -2,11 +2,12 @@
     <Splash>
         <Box :width="width" :style="`gap: ${props.gap};`" class="splash-box" box-class="splash-box">
             <slot></slot>
+            
         </Box>
     </Splash>
 </template>
 <script setup>
-import Splash from '@/components/Layout/Splash.vue';
+import Splash from '@/components/UI/Splash.vue';
 import Box from '@/components/UI/Box.vue';
 
 const props = defineProps({

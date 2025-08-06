@@ -1,20 +1,27 @@
 <template>
     <Box no-shadow level="second" padding="closed">
         <div class="container-list">
-            <ServerItem :server="server"/>
+            <Server :server="server"/>
             <ServerOnlinePicture class="sop" :key="server.id" v-if="server.members.length > 0" :members="server.members"/>
-            <Button class="btn" @click="access()">Accéder</Button>
+            <section>
+            <Error v-if="userStore.userInfo.labels.includes('BAN_' + server.id)">Banni</Error>
+            <Button color-lower :disabled="userStore.userInfo.labels.includes('BAN_' + server.id)" class="btn" @click="access()"><Icon icon="fa-solid fa-right-to-bracket"/>Accéder</Button>
+            </section>
         </div>
     </Box>
 </template>
 <script setup>
 import Box from '@/components/UI/Box.vue';
-import Button from '../UI/Button.vue';
+import Button from '@/components/UI/Button.vue';
 import { useGlobalStore } from '@/stores/globalStore';
 import { useRouter } from 'vue-router';
-import ServerOnlinePicture from '@/components/Widget/ServerOnlinePicture.vue';
-import ServerItem from '@/components/Widget/ServerItem.vue';
+import ServerOnlinePicture from '@/components/Widget/Server/ServerOnlinePicture.vue';
+import Server from '@/components/UI/Server.vue';
+import { useUserStore } from '@/stores/userStore';
+import Error from '@/components/UI/Error.vue';
 const router = useRouter();
+
+const userStore = useUserStore();
 
 const globalStore = useGlobalStore();
 
@@ -61,6 +68,12 @@ function access() {
         display: none;
     }
     
+    section {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
 }
 
 .container-list {
@@ -70,6 +83,10 @@ function access() {
     position: relative;    
 }
 
+.btn svg {
+    font-size: 1.1em;
+}
+
 .sop {
     position: absolute;
     top: 50%;
@@ -77,6 +94,11 @@ function access() {
     transform: translate(-50%, -50%);
 }
 
+section {
+    display: flex;
+    align-items: center;
+    gap: 10px;  
+}
 
 
 </style>

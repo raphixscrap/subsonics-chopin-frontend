@@ -16,7 +16,7 @@
 
 </template>
 <script setup>
-import DefaultSplash from '@/components/Layout/DefaultSplash.vue';
+import DefaultSplash from '@/components/UI/DefaultSplash.vue';
 import Button from '@/components/UI/Button.vue'
 import Box from '@/components/UI/Box.vue';
 import { socket } from '@/socket';
