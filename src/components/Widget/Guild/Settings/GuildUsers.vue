@@ -32,7 +32,6 @@
 <script setup>
 import Events from '@/utils/Events';
 import { IORequest } from '@/utils/IORequest';
-import { defineProps } from 'vue';
 import { ref } from 'vue';
 import User from '@/components/UI/User.vue';
 import Role from '@/components/UI/Role.vue';

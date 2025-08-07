@@ -11,7 +11,6 @@
     </div>
 </template>
 <script setup>
-import { defineProps } from 'vue';
 import Avatar from './Avatar.vue';
 const props = defineProps({
     user: {

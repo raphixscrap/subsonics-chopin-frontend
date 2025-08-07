@@ -86,9 +86,10 @@ defineExpose({
  <section>
   <div ref="box" :class="showMenu ? `showed firstbox` : 'firstbox'" @click="showMenu = !showMenu">
     <template  v-if="firstSlot">
-      <component :is="firstSlot" />
+      <component style="white-space: break-spaces;" :is="firstSlot" />
     </template>
     <IconAction
+      class="icon"
       :icon="showMenu ? 'fa-solid fa-angle-up' : 'fa-solid fa-angle-down'"
     />
   </div>
@@ -114,6 +115,7 @@ defineExpose({
   font-size: 14px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 .container {
@@ -148,6 +150,7 @@ defineExpose({
   padding: 5px;
   background-color: var(--tertiary);
   cursor: pointer;
+  white-space: break-spaces;
 }
 
 .option:hover {
@@ -159,5 +162,10 @@ defineExpose({
   /* margin-bottom: 0 !important;
   padding-bottom: 0; */
   border-radius: 5px 5px 0 0 !important;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
 }
 </style>

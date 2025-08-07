@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "vite --host --port 8080",
+    "preview": "vite preview --host --port 8080",
     "build": "vite build"
   },
   "dependencies": {

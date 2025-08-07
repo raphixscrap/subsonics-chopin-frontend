@@ -24,7 +24,7 @@
     --primary: #FFFFFF;
     --primary-hover: #292b26;
     --secondary: #EAEAEA;
-    --tertiary: #cacaca;
+    --tertiary: #d3d3d3;
     --text: #111210;
     --text-inverse: #FFFFFF;
     --text-secondary: #404040;
@@ -58,6 +58,11 @@ html, body {
     color: var(--text);
 
    
+}
+
+#app {
+    height: 100%;
+    display: flex;
 }
 
 .no-decoration {

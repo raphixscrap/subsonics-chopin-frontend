@@ -103,7 +103,9 @@ function updateServerInfo() {
 .container {
     display: flex;
     flex-direction: column;
-    gap: 10px;;
+    justify-content: space-between;
+    gap: 10px;
+    height: 100%;
 }
 
 .itm {
@@ -146,6 +148,7 @@ function updateServerInfo() {
     position: absolute;
     background-color: var(--tertiary);
     border-radius: 0px 0px 10px 10px;
+    z-index: 1000;
 }
 
 .menu-content {

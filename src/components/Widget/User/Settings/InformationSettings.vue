@@ -92,6 +92,7 @@ onMounted(() => {
 .version p {
     margin: 0;
     font-size: 12px;
+    text-align: center;
     color: var(--text-secondary);
 }   
 

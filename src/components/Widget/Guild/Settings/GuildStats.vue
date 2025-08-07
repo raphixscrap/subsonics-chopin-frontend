@@ -1,5 +1,5 @@
 <template>
-    <div class="metrics" v-if="metrics">
+    <div class="metrics" v-if="metrics && metrics.length > 0">
         <div class="metric" v-for="metric in metrics" :key="metric.name">
             <div class="metric-header">
                 <Icon class="metric-icon" :icon="getIcons(metric.name)" />

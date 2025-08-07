@@ -2,7 +2,7 @@
     <div class="settings-container">
         <Icon style="width: 20px;" class="settings-icon" :icon="icon"/> 
         <div class="settings-item">
-                <p class="settings-title">{{ title }}</p>
+                <p class="settings-title"><Icon style="width: 20px;" class="settings-icon-replace" :icon="icon"/>  {{ title }}</p>
                <slot></slot>
         </div>
     </div>
@@ -20,6 +20,16 @@ defineProps({
 })
 </script>
 <style scoped>
+
+@media screen and (max-width: 768px) {
+    .settings-icon {
+        display: none;
+    }
+
+    .settings-icon-replace {
+        display: unset !important;
+    }
+}
     
 .settings-title {
     font-size: 1.1em;
@@ -31,6 +41,10 @@ defineProps({
 
 .settings-icon {
     margin-top: 1px;
+}
+
+.settings-icon-replace {
+    display: none;
 }
 
 .settings-container {
