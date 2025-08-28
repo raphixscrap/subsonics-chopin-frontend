@@ -1,5 +1,8 @@
 <template>
-    <Icon :style="{'font-size': size ? size : ''}" :color="color" :class="!fixed ? 'icon' : 'fixed'" :icon="icon" />
+    <div class="icon-action">
+        <Icon :style="{'font-size': size ? size : ''}" :color="color" :class="!fixed ? 'icon' : 'fixed'" :icon="icon" />
+        <span v-if="active" :style="{'background': color}" class="active-indicator"></span>
+    </div>
 </template>
 <script setup>
 const props = defineProps({
@@ -18,6 +21,10 @@ const props = defineProps({
     size: {
         type: String,
         default: null
+    },
+    active: {
+        type: Boolean,
+        default: false
     }
 });
 
@@ -31,6 +38,20 @@ const props = defineProps({
 .fixed {
     font-size: 1.3em;
     transition: filter 0.3s ease;
+}
+
+.icon-action {
+    position: relative;
+}
+
+.active-indicator {
+    position: absolute;
+    border-radius: 100%;
+    width: 4px;
+    height: 4px;
+    bottom: -30%;
+    left: 50%;
+    transform: translate(-50%, 0);
 }
 
 .icon:hover {

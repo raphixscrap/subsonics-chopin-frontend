@@ -28,16 +28,16 @@ const modalContent = ref(null);
 // Close the modal when clicking outside of it
 
 onMounted(() => {
-    document.addEventListener('click', handleClickOutside);
+    document.addEventListener('pointerdown', handleClickOutside);
 });
 
 onUnmounted(() => {
-    document.removeEventListener('click', handleClickOutside);
+    document.removeEventListener('pointerdown', handleClickOutside);
 });
 
 // Only clicking modal-overlay but not modal-content will close the modal
 function handleClickOutside(event) {
-    if (event.target === modal.value && modalContent.value && !modalContent.value.contains(event.target)) {
+    if (event.pointerType === "mouse" && event.target === modal.value && modalContent.value && !modalContent.value.contains(event.target)) {
         close();
     }
 }
@@ -80,6 +80,8 @@ defineExpose({
     color: var(--text-primary);
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
+    max-height: 75vh;
     gap: 10px;
 }
 
@@ -121,10 +123,8 @@ defineExpose({
 }
 .modal p {
     margin: 0px;
+    font-size: 1.3em;
     font-weight: 600;
-    font-size: 1.2em;
-    font-family: 'Gunship', sans-serif;
-    font-weight: 500;
 }   
 
 .modal-overlay {
@@ -138,7 +138,7 @@ defineExpose({
     display: none;
     align-items: center;
     justify-content: center;
-    z-index: 1500;
+    z-index: 3500;
 }
 
 

@@ -3,6 +3,7 @@ import { ref, watch } from 'vue';
 
 export const useUserStore = defineStore('user', () => {
     const userInfo = ref(null);
+    const playlists = ref(null);
 
     watch(userInfo, (newValue) => {
         if (newValue) {
@@ -24,6 +25,7 @@ export const useUserStore = defineStore('user', () => {
 
     return {
         userInfo,
+        playlists,
         setUserInfo,
         clearUserInfo,
     };

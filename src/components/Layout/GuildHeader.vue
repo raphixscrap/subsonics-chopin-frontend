@@ -3,12 +3,12 @@
         <div class="container">
             <SubsonicsLogo/>
             <div ref="serverBox" class="server-box">
-                 <Box :overbox="showMenu" level="second" no-shadow padding="closed">
+                 <Box ref="content" :overbox="showMenu" level="second" no-shadow padding="closed">
                         <div v-if="server" class="itm">
                             <ServerItem :server="server"/>
                             <div class="actions">
                                 <ListenBox>{{ server.members.length + 1}}</ListenBox>
-                                <IconAction @click="showMenu = !showMenu" :icon="showMenu ? 'fa-solid fa-angle-up' : 'fa-solid fa-angle-down'"/>
+                                <IconAction ref="opener"  @click="showMenu = !showMenu" :icon="showMenu ? 'fa-solid fa-angle-up' : 'fa-solid fa-angle-down'"/>
                             </div>
                         </div>
                         <Error v-else><ServerItem/></Error>
@@ -53,6 +53,7 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import GuildHeaderUsers from '../Widget/Guild/GuildHeaderUsers.vue';
 import GuildSettings from '../Widget/Guild/GuildSettings.vue';
 import { useUserStore } from '@/stores/userStore';
+import { useGlobalStore } from '@/stores/globalStore';
 
 const userStore = useUserStore();
 
@@ -60,8 +61,11 @@ const server = ref(undefined)
 const showMenu = ref(false);
 const serverBox = ref(null);
 const router = useRouter();
+const content = ref(null);
+const opener = ref(null);
 
 var gestion = ref(false)
+const globalStore = useGlobalStore();
 
 const settings = ref(null);
 
@@ -73,6 +77,14 @@ onMounted(() => {
     updateServerInfo();
     window.addEventListener('resize', () => {
      showMenu.value = false; 
+    });
+
+    content.value.$el.addEventListener('pointerdown', (ev) => {
+        if(ev.pointerType === 'mouse') return;
+        if(opener.value.$el.contains(ev.target)) return;
+        if(!showMenu.value) {
+            showMenu.value = true;
+        }
     });
 })
 
@@ -88,12 +100,14 @@ onUnmounted(() => {
 function updateServerInfo() {
     IORequest("/GUILD/INFO", (data) => {
         server.value = data;
+        document.title = data.name + " - Subsonics";
+        globalStore.actualServer = data;
         userStore.userInfo.identity.isAdmin = userStore.userInfo.labels.includes('ADMIN');
         userStore.userInfo.identity.isMod = userStore.userInfo.labels.includes('MOD_' + server.value.id);
         userStore.userInfo.identity.isOwner = userStore.userInfo.identity.id == server.value.owner;
         gestion.value = userStore.userInfo.labels.includes('ADMIN') || userStore.userInfo.labels.includes('MOD_' + server.value.id) || userStore.userInfo.identity.id == server.value.owner;
         console.log("Server info updated");
-        events.emit("GUILD_JOINED");
+        events.emit("GUILD_JOINED", data);
     })
 }
 

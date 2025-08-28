@@ -2,39 +2,36 @@
     <SocketEnvironment>
         <div class="container">
             <Search class="search"/>
-            <div class="left-side">
+            <div :class="'left-side' + (globalStore.isViewShowing ? ' hide' : '')">
                 <GuildHeader class="guildheader"/>
-                <Box class="playlist">
-                    <Button @click="router.push('/servers')">Choisir un serveur</Button>
-                    <Button @click="router.push('/terms')">Terms</Button>
-                    <Button @click="router.push('/privacy')">Privacy</Button>
-                    <Button @click="IORequest('/MOD/USERS/BAN', null, '582966873201704960')">Bannir Raphixscrap_</Button>
-                    <Button @click="globalStore.toogleTheme()">Changer le thème</Button>
-                    <p>{{ guildId }}</p>
-                </Box>
+                <Dispatcher class="dispatcher"/>
                 <Account class="account"/>
             </div>
-            <div class="queue"></div>
-            <View class="view"></View>
-            <div class="player"></div>
+            <Box class="queue" padding="closed" ><Queue/></Box>
+            <View :class="'view' + (!globalStore.isViewShowing ? ' hide' : '')"></View>
+            <Player class="player"/>
         </div>
     </SocketEnvironment>
 </template>
 <script setup>
-import Box from '@/components/UI/Box.vue';
-import Button from '@/components/UI/Button.vue';
 import SocketEnvironment from '@/utils/SocketEnvironment.vue';
 import { watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { useGlobalStore } from '@/stores/globalStore';
 import { useUserStore } from '@/stores/userStore';
-import { IOListener, IORequest } from '@/utils/IORequest';
+import { IORequest, IOListener } from '@/utils/IORequest';
 import { onMounted, ref } from 'vue';
 import Account from '@/components/Layout/Account.vue';
 import events from '@/utils/Events.js';
 import GuildHeader from '@/components/Layout/GuildHeader.vue';
 import Search from '@/components/Layout/Search.vue';
 import View from '@/components/Layout/View.vue';
+import Dispatcher from '@/components/Widget/Dispatcher.vue';
+import Queue from '@/components/Layout/Queue.vue';
+import { loadLogic, updateChannel} from '@/utils/Logic';
+import Player from '@/components/Layout/Player.vue';
+import Box from '@/components/UI/Box.vue';
+import { socket } from '@/socket';
 
 const props = defineProps({
     guildId: {
@@ -43,6 +40,8 @@ const props = defineProps({
     }
 });
 
+
+loadLogic()
 
 const guildId = props.guildId;
 if (!guildId) {
@@ -61,10 +60,16 @@ watch(() => globalStore.isLoading, (value, oldValue) => {
 })
 
 onMounted(() => {
+    globalStore.actualPlaylistId = null;
     if(!globalStore.isLoading) {
         loadInteface();
     } 
+    IOListener("/CHANNEL/UPDATE", () => {
+        updateChannel()
+    })
 });
+
+
 
 events.on("UPDATE", () => {
     checkGuildAvailability();
@@ -88,6 +93,7 @@ function checkGuildAvailability() {
             if(response === true) {
                 console.log("Successfully joined guild:", guildId);
                 events.emit("GUILD_JOINED");
+                updateChannel();
             } else {
                 console.error("Failed to join guild:", response);
                 globalStore.setLastGuild(null);
@@ -107,14 +113,17 @@ function checkGuildAvailability() {
 @media screen and (max-width: 768px), screen and (max-height: 607px) {
     .container {
         display: flex;
-        gap: 15px;
+        justify-content: space-between;
         flex-direction: column;
+        padding: 0 !important;
     }
   
     .left-side {
         display: flex;
         flex-direction: column;
+        flex: 1;
         gap: 15px;
+        padding: 15px !important;
     }
 
     .guildheader {
@@ -125,8 +134,34 @@ function checkGuildAvailability() {
         order: 1;
     }
 
-    .playlist {
+    .dispatcher {
         order: 2;
+        flex: 1;
+    }
+
+    .hide {
+
+        display: none !important;
+    }
+
+    .view {
+        flex: 1;
+        margin: 15px;
+        animation: unfold 0.5s ease-in-out;
+    }
+
+    .account {
+        display: none;
+    }
+
+
+    .search {
+        margin: 15px;
+        margin-bottom: 0;
+    }
+
+    .queue {
+        display: none;
     }
 
 }
@@ -157,8 +192,12 @@ function checkGuildAvailability() {
         height: 100%;
     }
 
-    .playlist {
+    .dispatcher {
         flex: 1;
+    }
+
+    .placeHolderView {
+        display: none;
     }
       
 }
@@ -185,24 +224,30 @@ function checkGuildAvailability() {
         height: 100%;
     }
 
-    .playlist {
+    .dispatcher {
         flex: 1;
     }
-        
+
+    .placeHolderView {
+        display: none;
+    }
+
+    
+    .queue {
+        display: flex;
+    }
+
 }
-
-
 
 .container {
     padding: 15px;
-    width: 100%;
+    width: 100vw;
 }
 
-.queue, .view, .player {
-    background-color: var(--secondary);
-    border-radius: 10px;
-}
 
+.view {
+    display: flex;
+}
 
 
 </style>

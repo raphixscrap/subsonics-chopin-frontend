@@ -19,6 +19,10 @@ import Events from '@/utils/Events';
 
 const modal = ref(null);
 
+//TODO: Ajouter la sécurité des roles pour empêcher l'utilisation publique du Bot
+//TODO: Ajout de Log pour serveur
+//TODO: Paramétérer une liste des channels autorisé !
+
 const props = defineProps({
     server: {
         type: Object,

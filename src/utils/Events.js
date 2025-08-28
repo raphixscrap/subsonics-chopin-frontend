@@ -10,7 +10,13 @@ export default {
     },
 
     off(eventName, fn) {
-        throw {message:'Not implemented'}
+        if(Events.has(eventName)) {
+            const listeners = Events.get(eventName)
+            const index = listeners.indexOf(fn)
+            if(index !== -1) {
+                listeners.splice(index, 1)
+            }
+        }
     },
     emit(eventName, data) {
         if(Events.has(eventName)) {

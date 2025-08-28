@@ -15,12 +15,13 @@
     "@fortawesome/vue-fontawesome": "^3.0.8",
     "@unhead/vue": "^2.0.12",
     "@vitejs/plugin-vue": "^6.0.0",
-    "core-js": "^3.8.3",
+    "@vueuse/core": "^13.7.0",
     "pinia": "^3.0.3",
     "socket.io-client": "^4.8.1",
     "vite": "^7.0.5",
     "vue": "^3.2.13",
-    "vue-router": "^4.0.3"
+    "vue-router": "^4.0.3",
+    "vuedraggable": "^4.1.0"
   },
   "devDependencies": {
     "vite-plugin-vue-devtools": "^7.7.7"

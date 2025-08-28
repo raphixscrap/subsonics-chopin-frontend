@@ -20,6 +20,7 @@ import DefaultSplash from '@/components/UI/DefaultSplash.vue';
 import Button from '@/components/UI/Button.vue'
 import Box from '@/components/UI/Box.vue';
 import { socket } from '@/socket';
+import { onMounted } from 'vue';
 
 defineProps({
     message: {
@@ -32,6 +33,9 @@ if(socket.connected) {
     socket.disconnect();
 }   
 
+onMounted(() => {
+    document.title = "Erreur - Subsonics";
+});
 
 </script>
 <style scoped>

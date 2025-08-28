@@ -1,6 +1,6 @@
 <template>
-    <Box box-class="box" padding="closed">
-            <User :user="userStore.userInfo" />
+    <Box :box-class="'box'" padding="closed">
+        <User :user="userStore.userInfo" />
             <div class="user-action">
                 <IconAction title="Paramètres" icon="fa-solid fa-gear" @click="userSettings.open()"/>
                 <IconAction title="Déconnexion" color="red" icon="fa-solid fa-right-from-bracket" @click="signOut(router)"/>
@@ -31,6 +31,7 @@ const router = useRouter();
 
 const userSettings = ref(null);
 
+//FIXME: Set to dispatcher
 
 </script>
 <style scoped>
@@ -46,5 +47,6 @@ const userSettings = ref(null);
     align-items: center;
     gap: 15px;
 }
+
 
 </style>

@@ -60,7 +60,7 @@ function banUser() {
     IORequest("/MOD/USERS/BAN", () => {
         console.log("User banned:", targetUser.value.id);
     }, targetUser.value.id);
-    //TODO: CHECK THE userListConnected which have sameUser
+
 }
 </script>
 <style scoped>

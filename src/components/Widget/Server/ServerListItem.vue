@@ -53,10 +53,12 @@ function access() {
     gap: 10px;
 }   
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 768px),
+       screen and (max-height: 607px) {
+       
     .container-list {
         flex-direction: column;
-        gap: 20px;;
+        gap: 20px;
 
     }
 

@@ -1,5 +1,6 @@
 <script setup>
 import DefaultSplash from '@/components/UI/DefaultSplash.vue';
+import MusicAnimation from '@/components/UI/MusicAnimation.vue';
 
 const defaultMessage = "On s'accorde et on prépare le concert !";
 const connectMsg = "Erreur de connexion au serveur : xhr poll error"
@@ -14,8 +15,8 @@ const props = defineProps({
 
 </script>
 <template>
-    <DefaultSplash>
-            <h1 v-if="!interuptionMessage" class="separate"><Icon spin-pulse icon="fa-solid fa-spinner"/> Chargement de l'interface</h1>
+    <DefaultSplash gap="0">
+            <h1 v-if="!interuptionMessage" class="separate"> Chargement de l'interface</h1>
             <h1 v-else-if="interuptionMessage == connectMsg"><Icon icon="fa-solid fa-circle-exclamation"/> Echec de connexion</h1>
             <h1 v-else><Icon icon="fa-solid fa-warning"/> Connexion interrompue</h1>
             <div class="separate-col">
@@ -24,6 +25,7 @@ const props = defineProps({
             </div>
             <p v-if="interuptionMessage" class="error"><Icon icon="fa-solid fa-circle-xmark"/> {{ interuptionMessage }}</p>
             <p v-else>{{ defaultMessage }}</p>
+            <MusicAnimation />
     </DefaultSplash>
 </template>
 <style scoped>
@@ -60,4 +62,11 @@ const props = defineProps({
     font-size: 0.8em;
     color: var(--text-secondary);
 }
+
+ @media screen and (max-width: 768px),
+            screen and (max-height: 607px) {
+        h1 {
+            font-size: 6vw;
+        }
+    }
 </style>

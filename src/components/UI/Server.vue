@@ -30,9 +30,9 @@ const props = defineProps({
 .container-avatar {
     display: flex;
     align-items: center;
-    gap: 10px;;
+    gap: 10px;
+    width: 100%;
 }
-
 
 p {
     margin: 0;

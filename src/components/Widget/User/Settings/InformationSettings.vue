@@ -11,7 +11,7 @@
             </div>
             <div class="text">
                 <p>Subsonics a été développé avec ❤️ par Raphix et existe depuis le 9 avril 2023.</p>
-            <p>❤️ Merci énormément  à tous le CLP en particulier : ❤️</p>
+            <p>❤️ Merci énormément  à tous le CLP en particulier :</p>
             <ul>
                 <li>IcePlayer: Pour ses conseils, son "RAAAPHIX", sa confiance accordée et pour avoir créer le CLP</li>
                 <li>Gabouille : Pour ses conseils, sa bonne humeur, pour le magnifique logo et pour m'avoir aider à redesigner le site.</li>
@@ -72,6 +72,17 @@ onMounted(() => {
     font-size: 12px;
     color: var(--text-secondary);
     margin: 10px 0 0 0;
+    display: flex;
+    gap: 4px;
+}
+
+@media screen and (max-width: 768px),
+       screen and (max-height: 607px) {
+       
+    .name {
+        flex-direction: column;
+        align-items: center;
+    }
 }
 
 .info {

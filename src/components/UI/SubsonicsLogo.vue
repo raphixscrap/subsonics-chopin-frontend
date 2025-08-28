@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="subsonics-logo">
         <LogoDark class="img" v-if="globalStore.theme == 'light'"/>
         <LogoLight class="img" v-else/>
         <h1>Subsonics</h1>
@@ -20,6 +20,22 @@ const globalStore = useGlobalStore();
     div {
         display: flex;
         align-items: center;
-        gap: 10px;
     }
+    
+    .subsonics-logo {
+        width: 100%;
+        justify-content: center;
+    }
+
+    @media screen and (max-width: 768px),
+            screen and (max-height: 607px) {
+        .img {
+        width: 70px;
+        height: 70px;
+        }  
+        h1 {
+            font-size: 6vw;
+        }
+    }
+
 </style>

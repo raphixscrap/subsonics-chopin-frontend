@@ -5,7 +5,11 @@ export const useGlobalStore = defineStore('global', () => {
     const isLoading = ref(true);
     const lastRoute = ref(null);
     const lastGuild = ref(localStorage.getItem("lastGuild") || null);
+    const isViewShowing = ref(false);
+    const actualServer = ref(null);
     const theme = ref(localStorage.getItem("theme") || "system");  
+    const actualPlaylistId = ref(null);
+    const currentChannel = ref(null);
     if(theme.value === "system") {
         const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         theme.value = systemTheme;
@@ -55,6 +59,10 @@ export const useGlobalStore = defineStore('global', () => {
         toogleTheme,
         lastGuild,
         setLastGuild,
-        setTheme
+        setTheme,
+        isViewShowing,
+        actualPlaylistId,
+        actualServer,
+        currentChannel
     };
 })

@@ -3,6 +3,11 @@ import ReturnHomeButton from '@/components/Widget/ReturnHomeButton.vue';
 import DefaultSplash from '@/components/UI/DefaultSplash.vue';
 import Box from '@/components/UI/Box.vue';
 import Button from '@/components/UI/Button.vue';
+import { onMounted } from 'vue';
+
+onMounted(() => {
+    document.title = "Conditions d'utilisation - Subsonics";
+});
 </script>
 
 <template>

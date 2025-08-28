@@ -1,5 +1,6 @@
 <template>
     <button :disabled="props.disabled" :class="disableClass" @click="$emit('click')">
+        <Icon v-if="props.icon" :icon="props.icon" />
         <slot></slot>
     </button>
 </template>
@@ -14,12 +15,18 @@ const props = defineProps({
     colorLower: {
         type: Boolean,
         default: false
+    },
+    icon: {
+        type: String,
+        default: null
     }
 });
 
 const disableClass = computed(() => {
     return props.disabled ? props.colorLower ? 'disabled color-lower' : 'disabled' : '';
 });
+
+//TODO: Refactor every button component to use the icon prop
 
 </script>
 <style scoped>

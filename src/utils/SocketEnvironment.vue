@@ -39,6 +39,14 @@ import events from '@/utils/Events.js';
         });
     });
 
+    IOListener("/GUILD/UPDATE", () => {
+        IORequest("/GUILD/LIST", (response) => {
+            if(response) {
+                userStore.userInfo.guilds = response;
+            }
+        })
+    })
+
     IOListener("AUTH_ERROR", (error) => {
         console.error("Authentication error:", error);
         loginStore.setToken(null);
@@ -50,21 +58,25 @@ import events from '@/utils/Events.js';
 
     socket.on("connect", () => {
         interuptionMessage.value = null;
+        globalStore.actualPlaylistId = null;
         globalStore.setLoading(true);
     }); 
 
     socket.on("connect_error", (error) => {
         interuptionMessage.value = "Erreur de connexion au serveur : " + error.message;
+         globalStore.actualPlaylistId = null;
         tryReconnect();
     });
 
     socket.on("error", () => {
         interuptionMessage.value = "Erreur de connexion au serveur, veuillez réessayer plus tard";
+         globalStore.actualPlaylistId = null;
         tryReconnect();
     })
 
     socket.on("disconnect", () => {
         interuptionMessage.value = "Déconnecté du serveur";
+         globalStore.actualPlaylistId = null;
         tryReconnect();
     })
 

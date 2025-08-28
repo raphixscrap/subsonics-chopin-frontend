@@ -24,7 +24,7 @@ import Error from '@/components/UI/Error.vue';
 import Info from '@/components/UI/Info.vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useLoginStore } from '@/stores/loginStore';
-import { computed, ref, watch } from 'vue';
+import { computed, ref, watch, onMounted } from 'vue';
 import { socket } from '@/socket.js';
 import { useGlobalStore } from '@/stores/globalStore';
 import Success from '@/components/UI/Success.vue';
@@ -133,6 +133,9 @@ socket.on("connect_error", (error) => {
     
 }); 
 
+onMounted(() => {
+    document.title = "Connexion - Subsonics";
+});
 
 
 </script>
