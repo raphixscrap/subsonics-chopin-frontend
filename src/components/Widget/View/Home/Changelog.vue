@@ -70,9 +70,9 @@ function loadChangelog() {
     margin: 0 0 10px 0;
 }
 
-.changelog-version h2::before {
+/* .changelog-version h2::before {
     content: '🕐 ';
-}
+} */
 
 
 .changelog-version ul {
@@ -192,9 +192,9 @@ function loadChangelog() {
     color: var(--text-success);
 }
 
-.changelog-date::before {
+/* .changelog-date::before {
     content: '📆 ';
-}
+} */
 
 .underline {
     text-decoration: underline;
@@ -204,9 +204,9 @@ function loadChangelog() {
     font-size: 1.4em;
 }
 
-.changelog-actual h2::before {
+/* .changelog-actual h2::before {
     content: '✨ ';
-}
+} */
 
 .changelog-date-rounded {
     border-radius: 5px;

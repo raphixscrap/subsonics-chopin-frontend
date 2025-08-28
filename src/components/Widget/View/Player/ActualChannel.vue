@@ -1,7 +1,7 @@
 <template>
     <div class="channel-message">
           <Tag color="var(--text-error)" v-if="!globalStore.currentChannel"><span class="tag-channel"><span>Vous</span> <span>êtes</span> déconnecté </span></Tag>
-          <Tag color="var(--text-success)" v-else><span class="tag-channel">Connecté <span>à</span> <Icon icon="fa-solid fa-volume-up"/> {{ globalStore.currentChannel.name }}</span></Tag>
+          <Tag color="var(--text-success)" v-else><span class="tag-channel">Connecté <span>à </span> <Icon icon="fa-solid fa-volume-up"/> <span>{{ globalStore.currentChannel.name }}</span></span></Tag>
     </div>
 </template>
 <script setup>
@@ -34,6 +34,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 3px;
+  white-space: nowrap;
 }
 
 </style>
