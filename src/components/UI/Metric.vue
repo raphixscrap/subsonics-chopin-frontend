@@ -52,7 +52,8 @@ function getIcons(name) {
     margin: 0;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 768px),
+       screen and (max-height: 607px)  {
 
     .metric {
         flex-direction: column;

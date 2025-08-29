@@ -21,7 +21,8 @@ defineProps({
 </script>
 <style scoped>
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 768px),
+       screen and (max-height: 607px) {
     .settings-icon {
         display: none;
     }
