@@ -136,10 +136,12 @@ function updateSlots() {
                 }
             }
             allSlots.value.forEach((slot, index) => {
-                if(slot.props.mobile == undefined) return;
-                if (slot.props.mobile == '' && (window.innerWidth > 769 && window.innerHeight > 607)) {
-                    allSlots.value.splice(index, 1);
+                if(typeof slot.props?.mobile !== 'undefined') {
+                    if (slot.props.mobile == '' && (window.innerWidth > 769 && window.innerHeight > 607)) {
+                        allSlots.value.splice(index, 1);
+                    }
                 }
+               
             });
         }
     }
