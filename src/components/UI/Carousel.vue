@@ -136,6 +136,7 @@ function updateSlots() {
                 }
             }
             allSlots.value.forEach((slot, index) => {
+                if(slot.props.mobile == undefined) return;
                 if (slot.props.mobile == '' && (window.innerWidth > 769 && window.innerHeight > 607)) {
                     allSlots.value.splice(index, 1);
                 }
@@ -145,7 +146,6 @@ function updateSlots() {
     ready.value = true;
     }, 100)
 }
-
 </script>
 <style scoped>
 .notactive {
