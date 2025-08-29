@@ -84,7 +84,7 @@ onMounted(() => {
     Object.assign(nativeVideo, props.video);
     if(props.video.createdAt) {
        props.video.author = 'Ajoutée le ' + new Date(props.video.createdAt).toLocaleString()
-       props.video.thumbnail = 'default_thumbnail.png';
+       props.video.thumbnail = '/default_thumbnail.png';
        nativeVideo.author = userStore.userInfo.identity.username;
     }
     if(!videoContainer.value) return
