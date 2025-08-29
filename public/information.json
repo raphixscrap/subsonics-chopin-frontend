@@ -5,7 +5,7 @@
     },
     "backend": {
         "development": "http://192.168.1.77:3000",
-        "production": "http://alpha.raphix.fr:3000"
+        "production": "https://backend.subsonics.raphix.fr"
     },
     "bot_invite": {
         "development": "https://discord.com/api/oauth2/authorize?client_id=1342913183744004158&permissions=40546675842624&scope=bot%20applications.commands",
