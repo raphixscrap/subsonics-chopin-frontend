@@ -107,6 +107,7 @@ generateNotes();
       color: rgba(255, 255, 255, 0.2);
       animation: float 10s infinite linear;
       opacity: 0;
+      user-select: none;
    }
 
    
