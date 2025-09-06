@@ -2,7 +2,7 @@
     <section class="changelog">
     <Welcome/>
     <h2 class="changelog-title">📝 Changelog</h2>
-    <div class="changelog-overflow" v-if="changelog" >
+    <div v-if="changelog" class="changelog-overflow">
         <div class="changelog-container" v-html="changelog" ></div>
     </div>
     <div class="textSecond" v-else-if="!error"><Icon icon="fa-spinner fa-solid" spin-pulse/> Chargement en cours</div>
@@ -39,6 +39,8 @@ function loadChangelog() {
             data = data.replaceAll("-*", "</span>");
             data = data.replaceAll("*_", "<span class='underline'>");
             data = data.replaceAll("_*", "</span>");
+            data = data.replaceAll('/#', "<span class='changelog-tags'>");
+            data = data.replaceAll('#/', "</span>");
 
             changelog.value = data;
         } else {
@@ -102,12 +104,13 @@ function loadChangelog() {
 }
 
 .changelog-container {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+    position: absolute;
+    flex: 1;
     width: 100%;
-    grid-template-rows: auto;
-    gap: 20px;
-    
 }
 
 .changelog {
@@ -119,7 +122,10 @@ function loadChangelog() {
 
 .changelog-overflow {
     overflow-y: auto;
+    position: relative;
     max-height: 100%;
+    flex: 1;
+  
 }
 
 .tags {
@@ -225,20 +231,57 @@ function loadChangelog() {
     white-space: nowrap; /* Prevent line breaks */
 }
 
-@media screen and (max-width: 768px),
-       screen and (max-height: 607px) {
-    .changelog-container {
-        grid-template-columns: 1fr !important;
-    }
+.changelog-overflow {
+  position: relative;
+}
+
 
     .changelog-container ul {
-        padding: 0
+     
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
     }
+
+    .changelog-tags {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    background-color: var(--quaternary);
+    padding: 5px;
+    border-radius: 10px;
+   }
+
+@media screen and (max-width: 768px),
+       screen and (max-height: 607px) {
+    
+        .changelog-container ul {
+             padding: 0;
+        }
+
+
 
     .changelog-version ul li::before {
         display: none;
     }
     
+    .welcome-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .welcome-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .changelog-tags {
+         flex-direction: column;
+    }
+
+ 
 }
 
 </style>

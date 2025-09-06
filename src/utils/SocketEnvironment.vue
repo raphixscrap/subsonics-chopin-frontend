@@ -12,6 +12,7 @@ import { IOListener, IORequest } from '@/utils/IORequest';
 import { useUserStore } from '@/stores/userStore';
 import { useGlobalStore } from '@/stores/globalStore';
 import events from '@/utils/Events.js';
+import Events from '@/utils/Events.js';
 
     const router = useRouter();
     const interuptionMessage = ref(null);
@@ -43,6 +44,7 @@ import events from '@/utils/Events.js';
         IORequest("/GUILD/LIST", (response) => {
             if(response) {
                 userStore.userInfo.guilds = response;
+                Events.emit("GUILD_LIST_UPDATE", response);
             }
         })
     })

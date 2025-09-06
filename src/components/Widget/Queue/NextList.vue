@@ -151,7 +151,6 @@ function onDragEnd(event) {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding-right: 5px;
     width: 100%;
     height: 100%;
     overflow-y: auto;
@@ -192,6 +191,7 @@ function onDragEnd(event) {
     gap: 10px;
     margin-top: 2.5px;
     margin-bottom: 2.5px;
+    padding-right: 5px;
 }
 .allSpace {
     flex: 1;

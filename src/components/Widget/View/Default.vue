@@ -1,10 +1,6 @@
 <template>
  <div class="default">
-  <!-- <Carousel v-show="!loading" class="child"> -->
     <Changelog/>
-    <!-- <History/>
-    <Advice/>
-  </Carousel> -->
   <p v-show="loading" class="loading">
     <Icon icon="fa-spinner fa-solid" spin-pulse/> Chargement en cours
   </p>
@@ -47,18 +43,13 @@ p {
 }
 
 .default  {
-    display: grid;
-    grid-template-rows: 1fr;
-    grid-template-columns: 1fr;
+    display: flex;
     gap: 5px;
     flex: 1;
 }
 
 @media screen and (max-width: 768px),
        screen and (max-height: 607px) {
-    .default {
-        grid-template-rows: 1fr;
-    }
 }
 
 .child {

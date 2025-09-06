@@ -54,6 +54,7 @@ import GuildHeaderUsers from '../Widget/Guild/GuildHeaderUsers.vue';
 import GuildSettings from '../Widget/Guild/GuildSettings.vue';
 import { useUserStore } from '@/stores/userStore';
 import { useGlobalStore } from '@/stores/globalStore';
+import Events from '@/utils/Events';
 
 const userStore = useUserStore();
 
@@ -109,7 +110,12 @@ function updateServerInfo() {
         console.log("Server info updated");
         events.emit("GUILD_JOINED", data);
     })
+    
 }
+
+Events.on("GUILD_LIST_UPDATE", (guilds) => {
+    server.value = guilds.find(g => g.id === globalStore.lastGuild);
+});
 
 
 </script>

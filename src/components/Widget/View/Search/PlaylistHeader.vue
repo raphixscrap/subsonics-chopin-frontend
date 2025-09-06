@@ -126,6 +126,7 @@ const props = defineProps({
 
 function openAuthorPage() {
     if (!props.results.authorId) return;
+    if(!props.results.author) return;
     window.open(props.results.authorId, '_blank');
 }
 
