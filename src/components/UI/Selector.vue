@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup>
 import IconAction from './IconAction.vue';
 import { ref, onMounted, watch, onUnmounted } from 'vue';
 import { useSlots } from 'vue';

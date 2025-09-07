@@ -112,9 +112,6 @@ const playerOpen = ref(false);
 const durationBar = ref(null);
 const buffering = ref(false);
 
-//TODO: Rework Animation Both Side
-//FIXME: Animation weird 550px 
-
 const playerMobile = ref(null);
 const playerMobileToggle = ref(null);
 const playerHeight = ref(0);

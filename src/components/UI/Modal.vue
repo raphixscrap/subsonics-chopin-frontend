@@ -65,6 +65,7 @@ function open() {
     if (modal.value) {
         modal.value.style.display = 'flex';
     }
+    Events.emit('modal:open');
 }
 
 defineExpose({

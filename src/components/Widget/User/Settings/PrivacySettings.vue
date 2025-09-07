@@ -1,7 +1,7 @@
 <template>
     <p class="privacy">Toutes les données récupérées sont à des fins <strong>strictement</strong> nécessaires au bon fonctionnement de l'application.</p>
 
-    <Button @click="openModal()"><Icon icon="fa-solid fa-trash"/> Supprimer mon compte</Button>
+    <Button @click="openModal()" icon="fa-solid fa-trash"> Supprimer mon compte</Button>
     <Modal icon="fa-solid fa-trash" ref="deleteAccountModal" title="Supprimer mon compte">
         <p class="warning">
             Êtes-vous sûr de vouloir supprimer votre compte ? <br/> 

@@ -5,7 +5,8 @@
             <ServerOnlinePicture class="sop" :key="server.id" v-if="server.members.length > 0" :members="server.members"/>
             <section>
             <Error v-if="userStore.userInfo.labels.includes('BAN_' + server.id)">Banni</Error>
-            <Button color-lower :disabled="userStore.userInfo.labels.includes('BAN_' + server.id)" class="btn" @click="access()"><Icon icon="fa-solid fa-right-to-bracket"/>Accéder</Button>
+            <Error v-else-if="server.restricted">Restreint</Error>
+            <Button color-lower :disabled="userStore.userInfo.labels.includes('BAN_' + server.id) || server.restricted" class="btn" @click="access()"  icon="fa-solid fa-right-to-bracket">Accéder</Button>
             </section>
         </div>
     </Box>

@@ -12,7 +12,7 @@
                 </p>
             </div>
         </div>
-        <Button class="add-playlist" @click="openModal()"><Icon icon="fa-add"/> Ajouter une playlist</Button>
+        <Button icon="fa-add" class="add-playlist" @click="openModal()">Ajouter une playlist</Button>
     </div>
     <Modal icon="fa-list" title="Ajouter une Playlist" ref="modal">
         <div class="p-modal-content">
@@ -23,7 +23,7 @@
                 <label>Importer depuis Youtube</label>
             </div>
             
-            <Button :disabled="(!isYoutube && newPlaylistTitle.trim() === '') || (isYoutube && urlLink?.trim() === '')" @click="addPlaylist">Ajouter</Button>
+            <Button icon="fa-add" :disabled="(!isYoutube && newPlaylistTitle.trim() === '') || (isYoutube && urlLink?.trim() === '')" @click="addPlaylist">Ajouter</Button>
             <p class="text-loading" v-if="isLoading"><Icon icon="fa-spinner" spin-pulse /> Création en cours...</p>
             <p class="text-loading" v-if="error"><Error> {{ error }}</Error></p>
         </div>

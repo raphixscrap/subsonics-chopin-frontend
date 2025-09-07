@@ -26,8 +26,6 @@ const disableClass = computed(() => {
     return props.disabled ? props.colorLower ? 'disabled color-lower' : 'disabled' : '';
 });
 
-//TODO: Refactor every button component to use the icon prop
-
 </script>
 <style scoped>
 button {

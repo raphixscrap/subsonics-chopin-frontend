@@ -61,7 +61,7 @@ function inviteSubsonics() {
                         </div>
                     </div>
                     
-                    <Button :disabled="!hasLink" @click="inviteSubsonics()"><Icon icon="fa-solid fa-user-plus"/>Inviter Subsonics</Button>
+                    <Button :disabled="!hasLink" @click="inviteSubsonics()"  icon="fa-solid fa-user-plus">Inviter Subsonics</Button>
                 </div>
             </Box>
             <Account class="full"/>

@@ -10,7 +10,7 @@
         </div>
         <br>
         <router-link class="no-decoration" to="/">
-            <Button><Icon icon="fa-solid fa-house"/> Revenir au concert</Button>
+            <Button icon="fa-solid fa-house"> Revenir au concert</Button>
         </router-link>
     </DefaultSplash>
 

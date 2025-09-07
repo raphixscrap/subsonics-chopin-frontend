@@ -31,8 +31,6 @@ const router = useRouter();
 
 const userSettings = ref(null);
 
-//FIXME: Set to dispatcher
-
 </script>
 <style scoped>
 .box {

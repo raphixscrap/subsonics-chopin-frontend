@@ -54,7 +54,7 @@ watch(showForm, (newValue) => {
 
 <template>
     <p>Si vous rencontrez un problème, vous pouvez le signaler via ce formulaire. Vous pouvez être contacté en cas de besoin par Raphix pour plus d'informations.</p>
-    <Button v-if="!showForm" @click="showForm = !showForm" class="margin"><Icon icon="fa-solid fa-paper-plane" /> Faire un rapport de bug</Button>
+    <Button v-if="!showForm" @click="showForm = !showForm" class="margin" icon="fa-solid fa-paper-plane"> Faire un rapport de bug</Button>
     <Success class="margin" v-if="sended">Votre rapport a été envoyé avec succès</Success>
     <div v-if="showForm" class="report-content">
             <p>Catégorie</p>

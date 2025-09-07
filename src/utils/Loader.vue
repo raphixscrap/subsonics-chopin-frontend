@@ -1,9 +1,10 @@
 <script setup>
 import DefaultSplash from '@/components/UI/DefaultSplash.vue';
 import MusicAnimation from '@/components/UI/MusicAnimation.vue';
-
+import { version } from '@/../package.json';
 const defaultMessage = "On s'accorde et on prépare le concert !";
 const connectMsg = "Erreur de connexion au serveur : xhr poll error"
+
 
 const props = defineProps({
     interuptionMessage: {
@@ -26,6 +27,7 @@ const props = defineProps({
             <p v-if="interuptionMessage" class="error"><Icon icon="fa-solid fa-circle-xmark"/> {{ interuptionMessage }}</p>
             <p v-else>{{ defaultMessage }}</p>
             <MusicAnimation />
+             <p class="version">Version : {{ version }} - Chopin</p>
     </DefaultSplash>
 </template>
 <style scoped>
@@ -60,6 +62,12 @@ const props = defineProps({
 
 .second {
     font-size: 0.8em;
+    color: var(--text-secondary);
+}
+
+.version {
+    font-size: 0.6em;
+    margin-bottom: 0;
     color: var(--text-secondary);
 }
 

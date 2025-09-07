@@ -25,8 +25,8 @@
                                 </div>
                             </div>
                                 <div class="server-actions">
-                                    <Button v-if="gestion" @click="settings.open()"><Icon icon="fa-solid fa-gear"/>Gestion</Button>
-                                    <Button :style="{width: gestion ? '' : '100%'}" @click="router.push(`/servers`)"><Icon icon="fa-solid fa-arrow-right"/>Changer de serveur</Button>
+                                    <Button icon="fa-solid fa-gear" v-if="gestion" @click="settings.open()">Gestion</Button>
+                                    <Button icon="fa-solid fa-arrow-right" :style="{width: gestion ? '' : '100%'}" @click="router.push(`/servers`)">Changer de serveur</Button>
                                 </div>
                             </div>
                 </div>
