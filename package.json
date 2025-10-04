@@ -24,6 +24,7 @@
     "vuedraggable": "^4.1.0"
   },
   "devDependencies": {
+    "sass-embedded": "^1.93.2",
     "vite-plugin-vue-devtools": "^7.7.7"
   }
 }
