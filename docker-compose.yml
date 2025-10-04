@@ -7,7 +7,7 @@ services:
       dockerfile: Dockerfile
     container_name: subsonics-frontend
     ports:
-      - "4001:4001"
+      - "4001:8080" # mappe le port 8080 du conteneur au port 4001 de l'hôte
     volumes:
       - subsonics-frontend:/app/dist
     restart: unless-stopped
