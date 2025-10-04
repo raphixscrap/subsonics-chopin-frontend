@@ -1,9 +1,12 @@
 FROM node:lts-alpine
 
+# installer les dépendances système nécessaires pour build Vue
+RUN apk add --no-cache python3 make g++ git
+
 # installe http-server globalement
 RUN npm install -g http-server
 
-# définit le dossier 'app' comme dossier de travail
+# définit le dossier de travail
 WORKDIR /app
 
 # copie package.json et package-lock.json
@@ -21,5 +24,5 @@ RUN npm run build
 # expose le port
 EXPOSE 4001
 
-# lance http-server sur le dossier dist avec redirection vers index.html
+# lance http-server sur dist avec redirection pour Vue Router
 CMD ["http-server", "dist", "-p", "4001", "-P", "http://localhost:4001?/"]

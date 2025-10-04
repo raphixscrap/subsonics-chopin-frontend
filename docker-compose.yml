@@ -3,13 +3,11 @@ version: "3.9"
 services:
   subsonics-frontend:
     build:
-      context: .   # dossier contenant ton Dockerfile et ton code
+      context: .
       dockerfile: Dockerfile
     container_name: subsonics-frontend
     ports:
       - "4001:4001"
-    volumes:
-      - subsonics-frontend:/app/dist
     restart: unless-stopped
 
 volumes:
