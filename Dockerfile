@@ -19,4 +19,4 @@ COPY . .
 RUN npm run build
 
 EXPOSE 4001
-CMD ["http-server", "dist", "-p", "4001", "--spa"]
+CMD ["http-server", "dist", "-p", "4001"]
