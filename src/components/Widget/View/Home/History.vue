@@ -38,6 +38,7 @@ Events.on("player:update", () => {
         loading.value = false;
     });
     //FIXME: Error on the history
+    //FIXME: Remove the possibility to add file to playlist
 })
 
 </script>

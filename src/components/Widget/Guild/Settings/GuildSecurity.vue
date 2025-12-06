@@ -30,8 +30,6 @@ const props = defineProps({
     }
 });
 
-//TODO: FINISH IMPLEMENTATION
-
 onMounted(() => {
     actualizeRoles();
 })
