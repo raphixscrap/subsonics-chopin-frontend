@@ -17,7 +17,7 @@
                     <Icon icon="fa-solid fa-play"/>
                     <p>Jouer maintenant</p>
                 </div>
-                <div @click="savePlaylist()">
+                <div v-if="!isAFile" @click="savePlaylist()">
                     <Icon icon="fa-solid fa-floppy-disk"/>
                     <p>Sauvegarder dans une playlist</p>
                 </div>
@@ -37,7 +37,7 @@
 <script setup>
 import VideoQueue from '@/components/UI/VideoQueue.vue';
 import IconAction from '@/components/UI/IconAction.vue';
-import { ref, onMounted, watch, useId } from 'vue';
+import { ref, computed, useId } from 'vue';
 import ContextMenu from '@/components/UI/ContextMenu.vue';
 import Button from '@/components/UI/Button.vue';
 import { IORequest } from '@/utils/IORequest';
@@ -58,6 +58,12 @@ const contextMenu = ref(null)
 const saveModal = ref(null)
 const playlistSelector = ref(null)
 
+const isAFile = computed(() => {
+    if(selectedIndex.value == null) return false;
+    const video = props.previousList[selectedIndex.value];
+    return video.type === "attachment";
+})
+
 function setSelectedIndex(index) {
     selectedIndex.value = index;
     contextMenu.value.show()
@@ -74,7 +80,7 @@ function savePlaylist() {
 }
 
 
-defineProps({
+const props = defineProps({
     selectedTab: Number,
     online: {},
     previousList: Array

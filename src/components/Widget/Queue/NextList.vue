@@ -25,7 +25,7 @@
                     <Icon icon="fa-solid fa-list-ol"/>
                     <p>Déplacer en première position</p>
                 </div>
-                <div @click="savePlaylist()">
+                <div v-if="!isAFile" @click="savePlaylist()">
                     <Icon icon="fa-solid fa-floppy-disk"/>
                     <p>Sauvegarder dans une playlist</p>
                 </div>
@@ -49,7 +49,7 @@
 <script setup>
 import VideoQueue from '@/components/UI/VideoQueue.vue';
 import IconAction from '@/components/UI/IconAction.vue';
-import { useId, ref, onMounted, watch } from 'vue';
+import { useId, ref, onMounted, watch, computed } from 'vue';
 import ContextMenu from '@/components/UI/ContextMenu.vue';
 import Button from '@/components/UI/Button.vue';
 import { IORequest } from '@/utils/IORequest';
@@ -67,6 +67,12 @@ const saveModal = ref(null)
 const userStore = useUserStore()
 const playlistSelector = ref(null)
 const localNextList = ref([])
+
+const isAFile = computed(() => {
+    if(selectedIndex.value == null) return false;
+    const video = props.nextList[selectedIndex.value];
+    return video.type === "attachment";
+})
 
 const dragOptions = {
     animation: 200,

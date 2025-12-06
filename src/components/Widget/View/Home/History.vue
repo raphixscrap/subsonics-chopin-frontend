@@ -3,7 +3,7 @@
     <h2>🔄️ Historique personnel</h2>
     <p class="info">Voici les derniers titres que tu as écoutés (tout serveur confondu) !</p>
     <div v-if="history && history.length" class="history-list">
-        <VideoComposable v-for="video in history" :key="id" :video="video" />
+        <VideoComposable v-for="video in history.reverse()" :key="id" :video="video" />
     </div>
     <p v-else-if="loading" class="none"><Icon icon="fa-spinner" spin-pulse /> Chargement en cours</p>
     <p v-else class="none">
@@ -14,10 +14,10 @@
 </template>
 <script setup>
 import { onMounted, ref } from 'vue';
-import { IORequest } from '@/utils/IORequest';
+import { IORequest } from '@/utils/IORequest';  
 import VideoComposable from '@/components/Widget/VideoComposable.vue';
 import Events from '@/utils/Events';
-import { useId } from 'vue'
+import { useId, watch } from 'vue'
 
 const id = useId()
 
@@ -26,19 +26,17 @@ const loading = ref(true);
 
 onMounted(() => {
     IORequest('/USER/HISTORY', data => {
-        history.value = data.reverse();
         loading.value = false;
+        history.value = data;
     });
 })
 
 Events.on("player:update", () => {
     loading.value = true;
     IORequest('/USER/HISTORY', data => {
-        history.value = data.reverse();
         loading.value = false;
+        history.value = data;
     });
-    //FIXME: Error on the history
-    //FIXME: Remove the possibility to add file to playlist
 })
 
 </script>

@@ -52,7 +52,6 @@ const error = ref(null);
 const globalStore = useGlobalStore();
 const userStore = useUserStore();
 
-//FIXME: Fix Ralentissement lors de grosses Playlists
 //TODO: Faire la synchro google 
 //TODO: Faire la possibilité d'envoyer une playlist
 

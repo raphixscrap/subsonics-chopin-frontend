@@ -127,6 +127,7 @@ function updateSlots() {
     if(props.onlyMobile) {
         if (window.innerWidth > 1280) {
             direction.value = '';
+            allSlots.value = allSlots.value[0] ? [allSlots.value[0]] : [];
             actualIndex.value = 0; // Reset index when resizing to desktop
             return;
         } else {
@@ -143,6 +144,9 @@ function updateSlots() {
                 }
                
             });
+        }
+        if(actualIndex.value >= allSlots.value.length) {
+            actualIndex.value = 0; // Reset index when resizing to desktop
         }
     }
     ready.value = true;

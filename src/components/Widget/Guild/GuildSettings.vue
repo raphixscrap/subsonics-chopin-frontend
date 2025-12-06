@@ -25,6 +25,7 @@ const userStore = useUserStore();
 const modal = ref(null);
 
 //TODO: Ajout de Log pour serveur
+//FIXME: Duration Bug sur stats
 
 const props = defineProps({
     server: {
